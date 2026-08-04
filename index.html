@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="panel">
+            <h2><center>Object Detection via Image</center></h2>
+
+            <input id="imageInput" type="file" accept="image/*">
+            <br><br>
+
+            <img id="sourceImage" hidden>
+            <br>
+
+            <button id="detectImageBtn">Detect Objects</button>
+
+            <h3>Result</h3>
+            <img id="resultImage" hidden>
+            <p id="imageStatus" class="status">Waiting for an image...</p>
+        </div>
+
+        <div class="panel">
+            <h2><center>Live Webcam Detection</center></h2>
+
+            <video id="webcam" autoplay playsinline muted></video>
+            <img id="liveResult" hidden>
+
+            <br>
+
+            <button id="startWebcamBtn">Start Webcam</button>
+            <button id="stopWebcamBtn">Stop</button>
+
+            <p id="webcamStatus" class="status">Webcam is off.</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
